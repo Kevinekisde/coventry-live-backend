@@ -5,10 +5,10 @@ const morgan = require('morgan');
 const helmet = require('helmet');
 require('dotenv').config();
 
-const jugadoresRoutes = require('./routes/jugadores');
-const partidosRoutes  = require('./routes/partidos');
-const setsRoutes      = require('./routes/sets');
-const statsRoutes     = require('./routes/stats');
+const jugadoresRoutes = require('./routes/Jugadores');
+const partidosRoutes  = require('./routes/Partidos');
+const setsRoutes      = require('./routes/Sets');
+const statsRoutes     = require('./routes/Stats');
 
 const app = express();
 
