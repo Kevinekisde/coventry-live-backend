@@ -14,6 +14,36 @@ exports.listarRallies = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
+exports.ralliesPartido = async (req, res, next) => {
+  try {
+    const sets = await Set.find({ partido: req.params.id }).sort({ numero: 1 });
+
+    if (!sets.length) {
+      return res.json({ success: true, data: [] });
+    }
+
+    const data = await Promise.all(
+      sets.map(async (set) => {
+        const rallies = await Rally.find({ set: set._id })
+          .populate('jugadorPunto', 'nombre apellido numeroCamiseta posicion')
+          .populate('jugadorError',  'nombre apellido numeroCamiseta')
+          .sort({ numero: 1 });
+
+        return {
+          set:       set.numero,
+          setId:     set._id,
+          estado:    set.estado,
+          puntosLocal: set.puntosLocal,
+          puntosRival: set.puntosRival,
+          rallies,
+        };
+      })
+    );
+
+    res.json({ success: true, data });
+  } catch (err) { next(err); }
+};
+
 // POST /api/sets/:id/rallies  → registrar un punto
 exports.registrarRally = async (req, res, next) => {
   try {
